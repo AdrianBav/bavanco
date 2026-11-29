@@ -22,6 +22,8 @@ Clone the **bavanco** repository into a new directory.
 ### Composer
 The **composer.lock** file is used to list all the installed dependencies at a given time. On running **composer install** it looks for this file. If the command finds it, it will use the versions listed in this file - no matter how outdated! If there is no lock file, it will look for the newest versions of the required packages, generate a completely new composer.lock file, and proceed as usual.
 
+Laravel 13 requires PHP 8.3 or later.
+
     composer install --no-dev -o
 
 Notice how we used **--no-dev** to prevent installing the dev packages and make the installation faster. We also used the option **-o** which is short for **--optimize-autoloader** and builds a classmap - a special file which turns all namespace-to-classes combinations (from the autoload section of composer.json) into a fixed pre-calculated array, which in most cases significantly speeds up autoloading.

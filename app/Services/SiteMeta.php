@@ -2,8 +2,8 @@
 
 namespace App\Services;
 
-use Zttp\Zttp;
-use Zttp\ConnectionException;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\App;
 
@@ -78,7 +78,7 @@ class SiteMeta
     private function callSiteMetaApi($url, $token)
     {
         try {
-            $response = Zttp::withHeaders([
+            $response = Http::withHeaders([
                 'Authorization' => "Bearer {$token}",
                 'Accept' => 'application/json',
             ])->get($url);
