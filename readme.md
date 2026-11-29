@@ -81,19 +81,24 @@ You may use the **db:seed** Artisan command to seed your database. By default, t
     php artisan db:seed --class=UsersTableSeeder
 
 ### Compiling Assets
-Before triggering Mix, you must first ensure that Node.js and NPM are installed on your machine.
+Before triggering Mix, ensure that Node.js 20.19 or later and npm are installed.
 
     node -v
     npm -v
 
-The next step is to install Laravel Mix.
+Install the project's dependencies:
 
     npm install
 
 The last step is to run mix.
-When run on production, assets will be automatically minimized.
+The production build compiles and versions the CSS and JavaScript and copies
+the image assets into `public/images`.
 
     npm run production
+
+For development, use `npm run dev`, `npm run watch`, or `npm run hot`.
+Webpack is pinned to 5.99.9 because Mix 6 uses a Webpack internal helper
+removed in newer releases.
 
 **Note:** To clear out all compiled assets, run the following command:
 

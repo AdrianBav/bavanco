@@ -1,5 +1,8 @@
 
-require('./general');
+import './general';
+import Vue from 'vue';
+import Deed from './components/Deed.vue';
+import CardHolder from './components/CardHolder.vue';
 
 /**
  * First we will load all of this project's JavaScript dependencies which
@@ -7,7 +10,7 @@ require('./general');
  * building robust, powerful web applications using Vue and Laravel.
  */
 
-window.Vue = require('vue');
+window.Vue = Vue;
 
 /**
  * The following block of code may be used to automatically register your
@@ -20,8 +23,8 @@ window.Vue = require('vue');
 // const files = require.context('./', true, /\.vue$/i);
 // files.keys().map(key => Vue.component(key.split('/').pop().split('.')[0], files(key).default));
 
-Vue.component('deed', require('./components/Deed.vue').default);
-Vue.component('card-holder', require('./components/CardHolder.vue').default);
+Vue.component('deed', Deed);
+Vue.component('card-holder', CardHolder);
 
 /**
  * Next, we will create a fresh Vue application instance and attach it to
